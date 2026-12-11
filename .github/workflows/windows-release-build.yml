@@ -70,6 +70,18 @@ jobs:
         shell: pwsh
         run: choco install llvm --no-progress --limit-output --yes
 
+      - name: Install Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 4.0.10
+          actions-cache-folder: emsdk-cache
+
+      - name: Install plugin build tools
+        shell: pwsh
+        run: |
+          npm install --prefix .ci-tools/typescript --no-audit --no-fund typescript@5.9.3
+          corepack enable
+
       - name: Install .NET SDK for MSI packaging
         if: inputs.products != 'cli'
         uses: actions/setup-dotnet@v4
